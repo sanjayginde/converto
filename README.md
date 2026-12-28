@@ -37,3 +37,7 @@ Requires macOS 14+. Drag `build/Converto.app` into /Applications to keep it.
 
 - `Sources/ConvertoCore` – conversion logic with no UI (add video→GIF, web→PDF here)
 - `Sources/Converto` – SwiftUI `MenuBarExtra` app
+
+## License
+
+MIT. See [LICENSE](LICENSE).
