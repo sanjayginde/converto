@@ -2,6 +2,16 @@
 
 A tiny macOS menu bar app for everyday file conversions. Starting with images.
 
+## Install
+
+```sh
+brew install --cask sanjayginde/tap/converto
+```
+
+Or download the latest zip from [Releases](https://github.com/sanjayginde/converto/releases).
+Releases are signed with a Developer ID and notarized by Apple, so the app opens without
+Gatekeeper warnings. Open Converto once after installing so the Finder right-click actions register.
+
 ## Images
 
 Pick an output format in the panel (click the menu bar icon), then drop any number of images
@@ -26,10 +36,15 @@ Services → Files and Folders.
 ## Build & run
 
 ```sh
-./scripts/build-app.sh        # → build/Converto.app
+./scripts/build-app.sh                # → build/Converto.app (ad-hoc signed)
+./scripts/build-app.sh --install      # …and copy to /Applications
 open build/Converto.app
-swift test                    # core conversion tests
+swift test                            # core conversion tests
 ```
+
+Every push to `main` that changes `Sources/`, `Resources/` or `Package.swift` builds a signed,
+notarized release (`v1.0.<run>`) via GitHub Actions and bumps the cask in
+[sanjayginde/homebrew-tap](https://github.com/sanjayginde/homebrew-tap).
 
 Requires macOS 14+. Drag `build/Converto.app` into /Applications to keep it.
 

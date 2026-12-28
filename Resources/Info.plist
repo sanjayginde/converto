@@ -9,7 +9,7 @@
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>app.converto.Converto</string>
+	<string>dev.sanjayginde.converto</string>
 	<key>CFBundleName</key>
 	<string>Converto</string>
 	<key>CFBundlePackageType</key>
@@ -24,6 +24,10 @@
 	<true/>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Sanjay Ginde · MIT License</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 	<key>NSServices</key>
 	<array>
 		<dict>
