@@ -1,16 +1,16 @@
-# Converto
+# Dropshift
 
 A tiny macOS menu bar app for everyday file conversions. Starting with images.
 
 ## Install
 
 ```sh
-brew install --cask sanjayginde/tap/converto
+brew install --cask sanjayginde/tap/dropshift
 ```
 
-Or download the latest zip from [Releases](https://github.com/sanjayginde/converto/releases).
+Or download the latest zip from [Releases](https://github.com/sanjayginde/dropshift/releases).
 Releases are signed with a Developer ID and notarized by Apple, so the app opens without
-Gatekeeper warnings. Open Converto once after installing so the Finder right-click actions register.
+Gatekeeper warnings. Open Dropshift once after installing so the Finder right-click actions register.
 
 ## Images
 
@@ -23,8 +23,8 @@ Each converted file is saved in the same folder as its original and never overwr
 ### Finder right-click
 
 Select images (or folders) in Finder, right-click, and choose **Convert to JPEG**, **Convert to PNG**,
-**Convert to HEIC**, or **Convert with Converto Settings** (uses the panel's format and quality).
-They're near the bottom of the menu, under **Services** when there are several. Converto launches
+**Convert to HEIC**, or **Convert with Dropshift Settings** (uses the panel's format and quality).
+They're near the bottom of the menu, under **Services** when there are several. Dropshift launches
 if it isn't running. If they're missing, check System Settings → Keyboard → Keyboard Shortcuts →
 Services → Files and Folders.
 
@@ -36,9 +36,9 @@ Services → Files and Folders.
 ## Build & run
 
 ```sh
-./scripts/build-app.sh                # → build/Converto.app (ad-hoc signed)
+./scripts/build-app.sh                # → build/Dropshift.app (ad-hoc signed)
 ./scripts/build-app.sh --install      # …and copy to /Applications
-open build/Converto.app
+open build/Dropshift.app
 swift test                            # core conversion tests
 ```
 
@@ -46,12 +46,12 @@ Every push to `main` that changes `Sources/`, `Resources/` or `Package.swift` bu
 notarized release (`v1.0.<run>`) via GitHub Actions and bumps the cask in
 [sanjayginde/homebrew-tap](https://github.com/sanjayginde/homebrew-tap).
 
-Requires macOS 14+. Drag `build/Converto.app` into /Applications to keep it.
+Requires macOS 14+. Drag `build/Dropshift.app` into /Applications to keep it.
 
 ## Layout
 
-- `Sources/ConvertoCore` – conversion logic with no UI (add video→GIF, web→PDF here)
-- `Sources/Converto` – SwiftUI `MenuBarExtra` app
+- `Sources/DropshiftCore` – conversion logic with no UI (add video→GIF, web→PDF here)
+- `Sources/Dropshift` – SwiftUI `MenuBarExtra` app
 
 ## License
 

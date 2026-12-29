@@ -2,7 +2,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-/// An image format Converto can write.
+/// An image format Dropshift can write.
 public enum ImageFormat: String, CaseIterable, Identifiable, Sendable {
     case jpeg, png, heic, tiff, gif, bmp
 

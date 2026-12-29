@@ -1,4 +1,4 @@
-// Renders Converto's app icon and writes Resources/AppIcon.icns.
+// Renders Dropshift's app icon and writes Resources/AppIcon.icns.
 // Usage: swift scripts/make-icon.swift [preview.png]
 import AppKit
 import CoreGraphics

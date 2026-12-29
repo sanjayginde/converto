@@ -1,4 +1,4 @@
-import ConvertoCore
+import DropshiftCore
 import Foundation
 
 /// User settings shared by the panel (via @AppStorage) and icon drops (read directly).

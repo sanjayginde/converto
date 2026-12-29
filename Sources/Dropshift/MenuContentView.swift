@@ -1,5 +1,5 @@
 import AppKit
-import ConvertoCore
+import DropshiftCore
 import SwiftUI
 
 struct MenuContentView: View {
@@ -16,7 +16,7 @@ struct MenuContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Converto").font(.headline)
+                Text("Dropshift").font(.headline)
                 Spacer()
                 Button(action: onClose) {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)

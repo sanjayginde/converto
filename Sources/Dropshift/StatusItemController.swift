@@ -1,5 +1,5 @@
 import AppKit
-import ConvertoCore
+import DropshiftCore
 import SwiftUI
 
 /// Owns the menu bar icon: click toggles the panel, dropping files on it converts them
@@ -24,7 +24,7 @@ final class StatusItemController: NSObject {
         popover.behavior = .applicationDefined
 
         guard let button = statusItem.button else { return }
-        button.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: "Converto")
+        button.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: "Dropshift")
         button.target = self
         button.action = #selector(togglePopover)
 

@@ -1,10 +1,10 @@
 import AppKit
 
-/// Plain AppKit entry point. Converto has no windows (just the status item and its popover),
+/// Plain AppKit entry point. Dropshift has no windows (just the status item and its popover),
 /// so the SwiftUI App lifecycle and its placeholder scene aren't needed.
 @main
 @MainActor
-enum ConvertoMain {
+enum DropshiftMain {
     private static let delegate = AppDelegate()
 
     static func main() {

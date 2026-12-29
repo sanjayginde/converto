@@ -1,9 +1,9 @@
 #!/bin/bash
-# Builds build/Converto.app (menu-bar only). Ad-hoc signed by default; Developer ID + notarized in CI.
+# Builds build/Dropshift.app (menu-bar only). Ad-hoc signed by default; Developer ID + notarized in CI.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP_NAME="Converto"
+APP_NAME="Dropshift"
 APP="build/${APP_NAME}.app"
 NOTARIZE=false
 INSTALL_DIR=""

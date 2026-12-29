@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Converto</string>
+	<string>Dropshift</string>
 	<key>CFBundleExecutable</key>
-	<string>Converto</string>
+	<string>Dropshift</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>dev.sanjayginde.converto</string>
+	<string>dev.sanjayginde.dropshift</string>
 	<key>CFBundleName</key>
-	<string>Converto</string>
+	<string>Dropshift</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -39,7 +39,7 @@
 			<key>NSMessage</key>
 			<string>convertFiles</string>
 			<key>NSPortName</key>
-			<string>Converto</string>
+			<string>Dropshift</string>
 			<key>NSRequiredContext</key>
 			<dict/>
 			<key>NSSendFileTypes</key>
@@ -59,7 +59,7 @@
 			<key>NSMessage</key>
 			<string>convertFiles</string>
 			<key>NSPortName</key>
-			<string>Converto</string>
+			<string>Dropshift</string>
 			<key>NSRequiredContext</key>
 			<dict/>
 			<key>NSSendFileTypes</key>
@@ -79,7 +79,7 @@
 			<key>NSMessage</key>
 			<string>convertFiles</string>
 			<key>NSPortName</key>
-			<string>Converto</string>
+			<string>Dropshift</string>
 			<key>NSRequiredContext</key>
 			<dict/>
 			<key>NSSendFileTypes</key>
@@ -94,12 +94,12 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Convert with Converto Settings</string>
+				<string>Convert with Dropshift Settings</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>convertFiles</string>
 			<key>NSPortName</key>
-			<string>Converto</string>
+			<string>Dropshift</string>
 			<key>NSRequiredContext</key>
 			<dict/>
 			<key>NSSendFileTypes</key>

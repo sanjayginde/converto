@@ -3,14 +3,14 @@ import Foundation
 import ImageIO
 import Testing
 import UniformTypeIdentifiers
-@testable import ConvertoCore
+@testable import DropshiftCore
 
 struct ImageConverterTests {
     let dir: URL
 
     init() throws {
         dir = FileManager.default.temporaryDirectory
-            .appending(path: "ConvertoTests-\(UUID().uuidString)")
+            .appending(path: "DropshiftTests-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     }
 

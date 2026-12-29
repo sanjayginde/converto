@@ -104,7 +104,7 @@ jobs:
 
           echo "${NOTARY_KEY_P8}" > "${RUNNER_TEMP}/notary_key.p8"
 
-      - name: Build Converto.app
+      - name: Build Dropshift.app
         env:
           SIGN_IDENTITY: ${{ steps.signing.outputs.identity }}
           NOTARY_KEY_PATH: ${{ runner.temp }}/notary_key.p8
@@ -127,25 +127,25 @@ jobs:
       - name: Package
         id: package
         run: |
-          ditto -c -k --keepParent build/Converto.app "Converto-${VERSION}.zip"
+          ditto -c -k --keepParent build/Dropshift.app "Dropshift-${VERSION}.zip"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "sha256=$(shasum -a 256 "Converto-${VERSION}.zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(shasum -a 256 "Dropshift-${VERSION}.zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Upload build artifact
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: Converto-${{ env.VERSION }}
-          path: Converto-${{ env.VERSION }}.zip
+          name: Dropshift-${{ env.VERSION }}
+          path: Dropshift-${{ env.VERSION }}.zip
 
       - name: Create release
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${VERSION}" "Converto-${VERSION}.zip" \
+          gh release create "v${VERSION}" "Dropshift-${VERSION}.zip" \
             --target "${GITHUB_SHA}" \
-            --title "Converto ${VERSION}" \
+            --title "Dropshift ${VERSION}" \
             --generate-notes
 
   update-tap:
@@ -166,7 +166,7 @@ jobs:
         id: bump
         run: |
           # Re-runs of an older job must not roll the cask back to a stale version
-          CURRENT=$(sed -nE 's/^  version "(.*)"/\1/p' Casks/converto.rb)
+          CURRENT=$(sed -nE 's/^  version "(.*)"/\1/p' Casks/dropshift.rb)
           NEWEST=$(printf '%s\n%s\n' "${CURRENT}" "${VERSION}" | sort -V | tail -1)
           if [ "${VERSION}" == "${CURRENT}" ] || [ "${NEWEST}" != "${VERSION}" ]; then
             echo "::notice::Cask is at ${CURRENT}; skipping ${VERSION}"
@@ -176,7 +176,7 @@ jobs:
           sed -i -E \
             -e "s/^  version \".*\"/  version \"${VERSION}\"/" \
             -e "s/^  sha256 \".*\"/  sha256 \"${SHA256}\"/" \
-            Casks/converto.rb
+            Casks/dropshift.rb
           git diff
 
       - name: Push
@@ -184,5 +184,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "converto ${VERSION}"
+          git commit -am "dropshift ${VERSION}"
           git push
