@@ -36,20 +36,24 @@ public enum VideoToGIF {
     /// and returns its URL. Never overwrites, same naming rules as `ImageConverter`.
     public static func convert(_ input: URL, options: GIFOptions = .init()) async throws -> URL {
         let asset = AVURLAsset(url: input)
-        let seconds: Double
+        // Sample the video track's own range, not the asset's duration: audio that runs past the
+        // last video frame would otherwise ask for frames that don't exist.
+        let videoRange: CMTimeRange
         do {
             guard try await asset.load(.isReadable),
-                  !(try await asset.loadTracks(withMediaType: .video)).isEmpty
+                  let track = try await asset.loadTracks(withMediaType: .video).first
             else { throw VideoConversionError.unreadable(input) }
-            seconds = try await asset.load(.duration).seconds
+            videoRange = try await track.load(.timeRange)
         } catch {
             throw VideoConversionError.unreadable(input)
         }
-        guard seconds.isFinite, seconds > 0 else { throw VideoConversionError.unreadable(input) }
+        let start = videoRange.start.seconds
+        let seconds = videoRange.duration.seconds
+        guard start.isFinite, seconds.isFinite, seconds > 0 else { throw VideoConversionError.unreadable(input) }
 
         let step = 1 / options.framesPerSecond
         let frameCount = max(1, Int((seconds * options.framesPerSecond).rounded(.down)))
-        let times = (0..<frameCount).map { CMTime(seconds: Double($0) * step, preferredTimescale: 600) }
+        let times = (0..<frameCount).map { CMTime(seconds: start + Double($0) * step, preferredTimescale: 600) }
 
         let generator = AVAssetImageGenerator(asset: asset)
         generator.appliesPreferredTrackTransform = true
@@ -69,20 +73,35 @@ public enum VideoToGIF {
             CGImageDestinationSetProperties(destination, [
                 kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0],
             ] as CFDictionary)
-            let frameProperties = [
-                kCGImagePropertyGIFDictionary: [
-                    kCGImagePropertyGIFDelayTime: step,
-                    kCGImagePropertyGIFUnclampedDelayTime: step,
-                ],
-            ] as CFDictionary
+            func add(_ image: CGImage, delay: Double) {
+                CGImageDestinationAddImage(destination, image, [
+                    kCGImagePropertyGIFDictionary: [
+                        kCGImagePropertyGIFDelayTime: delay,
+                        kCGImagePropertyGIFUnclampedDelayTime: delay,
+                    ],
+                ] as CFDictionary)
+            }
 
+            // Each frame is held back until the next one decodes, so a frame that fails to decode
+            // extends the one before it (or, at the start, the first good one) instead of
+            // dropping its time and making the GIF play fast. Fewer images than the declared
+            // count is fine for ImageIO; only more fails.
+            var held: CGImage?
+            var heldDelay = 0.0
             var written = 0
             for await result in generator.images(for: times) {
-                guard let image = try? result.image else { continue } // skip an undecodable frame
-                CGImageDestinationAddImage(destination, image, frameProperties)
-                written += 1
+                if let image = try? result.image {
+                    if let held {
+                        add(held, delay: heldDelay)
+                        written += 1
+                        heldDelay = 0
+                    }
+                    held = image
+                }
+                heldDelay += step
             }
-            guard written > 0 else { throw VideoConversionError.unreadable(input) }
+            guard let held else { throw VideoConversionError.unreadable(input) }
+            add(held, delay: heldDelay)
             guard CGImageDestinationFinalize(destination) else {
                 throw VideoConversionError.writeFailed(output)
             }

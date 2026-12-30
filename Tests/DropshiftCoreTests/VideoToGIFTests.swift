@@ -41,6 +41,51 @@ struct VideoToGIFTests {
         #expect(!FileManager.default.fileExists(atPath: dir.appending(path: "notes.gif").path))
     }
 
+    @Test func samplesOnlyTheVideoTrackWhenAudioRunsLonger() async throws {
+        let video = try await makeMovie(named: "short", width: 160, height: 80, seconds: 1)
+        let movie = try await addingSilentAudio(to: video, seconds: 3, named: "long-audio")
+        #expect(try await AVURLAsset(url: movie).load(.duration).seconds > 2.9)
+
+        let gif = try await VideoToGIF.convert(movie, options: .init(framesPerSecond: 10))
+
+        let source = try #require(CGImageSourceCreateWithURL(gif as CFURL, nil))
+        #expect(CGImageSourceGetCount(source) == 10)
+        let total = (0..<CGImageSourceGetCount(source)).reduce(0.0) { sum, i in
+            let props = CGImageSourceCopyPropertiesAtIndex(source, i, nil) as? [CFString: Any]
+            let gifProps = props?[kCGImagePropertyGIFDictionary] as? [CFString: Any]
+            return sum + (gifProps?[kCGImagePropertyGIFUnclampedDelayTime] as? Double ?? 0)
+        }
+        #expect(abs(total - 1) < 0.05)
+    }
+
+    /// Muxes `video` with a silent audio track of the given length into a new .mov.
+    private func addingSilentAudio(to video: URL, seconds: Double, named name: String) async throws -> URL {
+        let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1))
+        let frames = AVAudioFrameCount(44_100 * seconds)
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames))
+        buffer.frameLength = frames
+        let audioURL = dir.appending(path: "\(name).caf")
+        do {
+            let file = try AVAudioFile(forWriting: audioURL, settings: format.settings)
+            try file.write(from: buffer)
+        } // closes the file
+
+        let composition = AVMutableComposition()
+        let videoAsset = AVURLAsset(url: video)
+        let audioAsset = AVURLAsset(url: audioURL)
+        let videoTrack = try #require(try await videoAsset.loadTracks(withMediaType: .video).first)
+        let audioTrack = try #require(try await audioAsset.loadTracks(withMediaType: .audio).first)
+        try composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)?
+            .insertTimeRange(try await videoTrack.load(.timeRange), of: videoTrack, at: .zero)
+        try composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)?
+            .insertTimeRange(try await audioTrack.load(.timeRange), of: audioTrack, at: .zero)
+
+        let url = dir.appending(path: "\(name).mov")
+        let export = try #require(AVAssetExportSession(asset: composition, presetName: AVAssetExportPresetPassthrough))
+        try await export.export(to: url, as: .mov)
+        return url
+    }
+
     /// Writes a solid-colour H.264 movie with AVAssetWriter.
     private func makeMovie(named name: String, width: Int, height: Int, seconds: Int) async throws -> URL {
         let url = dir.appending(path: "\(name).mov")
