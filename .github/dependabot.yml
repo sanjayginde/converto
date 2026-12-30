@@ -1,0 +1,13 @@
+# Dependabot version updates. Package.swift has no dependencies, so only
+# GitHub Actions are checked; add a "swift" entry if packages are added.
+# Options: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/" # Dependabot reads .github/workflows from here
+    schedule:
+      interval: "monthly"
+    groups:
+      actions: # one PR for all action updates
+        patterns: ["*"]
