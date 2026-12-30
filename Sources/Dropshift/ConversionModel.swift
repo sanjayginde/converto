@@ -56,10 +56,14 @@ final class ConversionModel {
         jobs.removeAll { $0.state != .running }
     }
 
-    /// Runs the (blocking) ImageIO work off the main actor.
+    /// Runs the (blocking) ImageIO/AVFoundation work off the main actor.
+    /// Videos always become GIFs; images use the chosen format.
     @concurrent
     private nonisolated static func run(_ input: URL, options: ImageConversionOptions) async -> Job.State {
         do {
+            if ImageInputs.isVideo(input) {
+                return .done(try await VideoToGIF.convert(input, options: .init(outputDirectory: options.outputDirectory)))
+            }
             return .done(try ImageConverter.convert(input, options: options))
         } catch {
             return .failed(error.localizedDescription)

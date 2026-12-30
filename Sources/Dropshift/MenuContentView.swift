@@ -43,7 +43,7 @@ struct MenuContentView: View {
             Image(systemName: "photo.on.rectangle.angled")
                 .font(.system(size: 28))
                 .foregroundStyle(isTargeted ? Color.accentColor : .secondary)
-            Text("Drop images or folders here")
+            Text("Drop images, videos or folders here")
                 .font(.callout.weight(.medium))
             Text("…or onto the menu bar icon, or click to choose")
                 .font(.caption)
@@ -86,7 +86,7 @@ struct MenuContentView: View {
                 }
             }
 
-            Text("Each file is saved in the same folder as its original. Originals are never changed.")
+            Text("Videos become GIFs. Each file is saved in the same folder as its original. Originals are never changed.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -126,7 +126,7 @@ struct MenuContentView: View {
 
     private func chooseFiles() {
         let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.image]
+        panel.allowedContentTypes = [.image, .movie]
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = true
         panel.prompt = "Convert"
