@@ -1,6 +1,8 @@
 # Dropshift
 
-A tiny macOS menu bar app for everyday file conversions. Starting with images.
+A tiny macOS menu bar app for everyday file conversions: images, and videos to GIF.
+
+![Dragging four HEIC photos onto the Dropshift menu bar icon converts them in place](docs/demo.gif)
 
 ## Install
 
@@ -33,6 +35,12 @@ Services → Files and Folders.
 - Keeps EXIF, orientation, and color profile; JPEG/HEIC quality slider
 - Transparent areas become white in JPEG/BMP instead of black
 
+## Videos → GIF
+
+Drop a video (MOV, MP4, M4V, anything QuickTime plays) the same way, and Dropshift saves a looping
+GIF next to it, whatever image format is selected. Frames are sampled at 12 fps and scaled to at
+most 960 px wide, so Retina screen recordings stay a reasonable size. The demo above was made this way.
+
 ## Build & run
 
 ```sh
@@ -50,7 +58,7 @@ Requires macOS 14+. Drag `build/Dropshift.app` into /Applications to keep it.
 
 ## Layout
 
-- `Sources/DropshiftCore` – conversion logic with no UI (add video→GIF, web→PDF here)
+- `Sources/DropshiftCore` – conversion logic with no UI (`ImageConverter`, `VideoToGIF`; add web→PDF here)
 - `Sources/Dropshift` – SwiftUI `MenuBarExtra` app
 
 ## License
